@@ -1,0 +1,22 @@
+
+erDiagram
+    ORGANIZATIONS ||--o{ USERS : contains
+    ORGANIZATIONS ||--o{ ASSETS : owns
+    ORGANIZATIONS ||--o{ DATA_SOURCES : configures
+    ORGANIZATIONS ||--o{ DETECTION_RULES : manages
+    ORGANIZATIONS ||--o{ ALERTS : receives
+    ORGANIZATIONS ||--o{ INCIDENTS : manages
+
+    USERS ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : grants
+
+    ASSETS ||--o{ ALERTS : generates
+    DETECTION_RULES ||--o{ ALERTS : triggers
+
+    ALERTS ||--o{ ALERT_EVENTS : references
+    INCIDENTS ||--o{ INCIDENT_ALERTS : contains
+    ALERTS ||--o{ INCIDENT_ALERTS : linked
+
+    INCIDENTS ||--o{ INCIDENT_COMMENTS : has
+    INCIDENTS ||--o{ INCIDENT_EVIDENCE : contains
+    USERS ||--o{ AUDIT_LOGS : performs
